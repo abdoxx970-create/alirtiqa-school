@@ -1,1 +1,90 @@
-
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدرسة الارتقاء الثانوية بنات</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
+body{background:#f3efff;color:#24143d}
+.hidden{display:none!important}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#4c1d95,#7c3aed)}
+.card{background:#fff;width:100%;max-width:420px;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px #0005}
+.logo{width:82px;height:82px;margin:auto;border-radius:50%;background:#ede9fe;display:flex;align-items:center;justify-content:center;font-size:42px}
+h1{color:#5b21b6;margin:14px 0 6px;font-size:25px}
+.slogan{color:#7c3aed;font-weight:bold;margin-bottom:20px}
+input,select{width:100%;padding:14px;margin:7px 0;border:1px solid #ddd6fe;border-radius:14px;font-size:15px;background:#faf9ff}
+.btn{width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(135deg,#6d28d9,#9333ea);color:#fff;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
+.demo{color:#777;font-size:13px;line-height:1.9;margin-top:14px}
+header{background:linear-gradient(135deg,#4c1d95,#7c3aed);color:#fff;padding:22px 18px;border-radius:0 0 26px 26px}
+header p{opacity:.9;margin-top:5px;line-height:1.7}
+main{padding:16px;max-width:900px;margin:auto;display:grid;gap:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#fff;border-radius:20px;padding:18px;text-align:center}
+.stat span{font-size:30px}
+.stat b{display:block;font-size:28px;color:#6d28d9;margin:6px 0}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{background:#fff;border:none;border-radius:20px;padding:22px 12px;font-size:16px;font-weight:bold;color:#4c1d95;cursor:pointer}
+.item span{display:block;font-size:34px;margin-bottom:9px}
+.box{background:#fff;border-radius:20px;padding:20px;line-height:2}
+.logout{background:#fff;color:#6d28d9}
+</style>
+</head>
+<body>
+<section id="loginView" class="login">
+<div class="card">
+<div class="logo">🎓</div>
+<h1>مدرسة الارتقاء الثانوية بنات</h1>
+<p class="slogan">نرتقي .. نتعلم .. نحقق المستقبل</p>
+<p>📍 سنار، حي 21</p>
+<select id="role">
+<option>الإدارة</option>
+<option>شؤون الطالبات</option>
+<option>الكنترول والنتائج</option>
+<option>المالية</option>
+</select>
+<input id="user" placeholder="اسم المستخدم">
+<input id="pass" type="password" placeholder="كلمة المرور">
+<button class="btn" onclick="login()">تسجيل الدخول</button>
+<p class="demo">للتجربة: المستخدم admin<br>كلمة المرور 1234</p>
+</div>
+</section>
+<section id="dashView" class="hidden">
+<header>
+<h2>🎓 مدرسة الارتقاء الثانوية بنات</h2>
+<p>نرتقي .. نتعلم .. نحقق المستقبل<br>مرحباً، <b id="who"></b></p>
+</header>
+<main>
+<div class="stats">
+<div class="stat"><span>👩‍🎓</span><b>0</b><p>طالبة</p></div>
+<div class="stat"><span>👩‍🏫</span><b>0</b><p>معلمة</p></div>
+<div class="stat"><span>📚</span><b>3</b><p>أول، تاني، تالت</p></div>
+<div class="stat"><span>🧭</span><b>3</b><p>علمي، أدبي، حاسوب</p></div>
+</div>
+<div class="menu">
+<button class="item" onclick="soon('الطالبات')"><span>👩‍🎓</span>الطالبات</button>
+<button class="item" onclick="soon('المعلمين')"><span>👩‍🏫</span>المعلمين</button>
+<button class="item" onclick="soon('المالية والرسوم')"><span>💰</span>المالية والرسوم</button>
+<button class="item" onclick="soon('النتائج')"><span>📊</span>النتائج</button>
+<button class="item" onclick="soon('التقارير')"><span>📄</span>التقارير</button>
+<button class="item" onclick="soon('الإعدادات')"><span>⚙️</span>الإعدادات</button>
+</div>
+<div class="box" id="msg">اختار قسم من فوق.</div>
+<button class="btn logout" onclick="logout()">تسجيل الخروج</button>
+</main>
+</section>
+<script>
+function login(){
+if(document.getElementById('user').value.trim()!=='admin'||document.getElementById('pass').value.trim()!=='1234'){alert('اسم المستخدم أو كلمة المرور غلط');return}
+document.getElementById('who').textContent=document.getElementById('role').value;
+document.getElementById('loginView').classList.add('hidden');
+document.getElementById('dashView').classList.remove('hidden');
+}
+function logout(){
+document.getElementById('dashView').classList.add('hidden');
+document.getElementById('loginView').classList.remove('hidden');
+}
+function soon(name){document.getElementById('msg').innerHTML='قسم <b>'+name+'</b> جاي في المرحلة الجاية 🔥'}
+</script>
+</body>
+</html>
