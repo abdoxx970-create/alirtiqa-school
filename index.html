@@ -65,11 +65,11 @@ main{padding:16px;max-width:900px;margin:auto;display:grid;gap:16px}
 </main></section>
 
 <section id="studentsView" class="hidden">
-<header><h2>👩‍🎓 الطالبات</h2><p>إضافة وبحث وإدارة الطالبات</p></header><main>
+<header><h2>👩‍🎓 الطالبات</h2><p>أولى وتانية عام، والمساق من تالتة بس</p></header><main>
 <form class="box" onsubmit="addStudent(event)"><h3>➕ إضافة طالبة</h3>
 <input id="sName" placeholder="اسم الطالبة الكامل" required>
 <select id="sClass" required><option value="">الصف</option><option>أول ثانوي</option><option>تاني ثانوي</option><option>تالت ثانوي</option></select>
-<select id="sTrack" required><option value="">المساق</option><option>علمي</option><option>أدبي</option><option>حاسوب</option></select>
+<select id="sTrack"><option value="">المساق، لتالتة بس</option><option>علمي</option><option>أدبي</option><option>حاسوب</option></select>
 <input id="sPhone" placeholder="رقم ولي الأمر"><button class="btn">إضافة الطالبة</button></form>
 <input id="search" placeholder="🔍 ابحث باسم الطالبة" oninput="renderAll()">
 <div id="studentsList" class="list"></div>
@@ -141,7 +141,7 @@ function login(){if(el('user').value.trim()!=='admin'||el('pass').value.trim()!=
 function logout(){document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));el('loginView').classList.remove('hidden')}
 function showView(v){el('dashView').classList.add('hidden');el(v).classList.remove('hidden');renderAll()}
 function backHome(){document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));el('dashView').classList.remove('hidden');renderAll()}
-function addStudent(e){e.preventDefault();students.unshift({id:Date.now(),name:el('sName').value,cls:el('sClass').value,track:el('sTrack').value,phone:el('sPhone').value});save();e.target.reset();renderAll();alert('تمت إضافة الطالبة ✅')}
+function addStudent(e){e.preventDefault();let cls=el('sClass').value;let track=el('sTrack').value;if(cls=='تالت ثانوي'&&!track){alert('طالبة تالتة لازم تختار ليها مساق');return}if(cls!='تالت ثانوي')track='عام';students.unshift({id:Date.now(),name:el('sName').value,cls:cls,track:track,phone:el('sPhone').value});save();e.target.reset();renderAll();alert('تمت إضافة الطالبة ✅')}
 function addTeacher(e){e.preventDefault();teachers.unshift({id:Date.now(),name:el('tName').value,subject:el('tSubject').value,cls:el('tClass').value,phone:el('tPhone').value});save();e.target.reset();renderAll();alert('تمت إضافة المعلم ✅')}
 function addPayment(e){e.preventDefault();payments.unshift({id:Date.now(),student:el('pStudent').value,total:+el('pTotal').value,paid:+el('pPaid').value});save();e.target.reset();renderAll();alert('تم تسجيل الرسوم ✅')}
 function grade(m){return m>=90?'ممتاز 🌟':m>=80?'جيد جداً':m>=70?'جيد':m>=60?'مقبول':m>=50?'ناجح':'راسب'}
@@ -170,7 +170,7 @@ let rq=el('rSearch').value.trim(),rl=results.filter(r=>r.student.includes(rq)||r
 el('resultsList').innerHTML=rl.length?rl.map(r=>'<div class="person"><div><b>'+r.student+'</b><br><small>📚 '+r.subject+'<br>الدرجة: <b>'+r.mark+'/100</b>، '+grade(r.mark)+'</small></div><button class="del" onclick="del(\'r\','+r.id+')">حذف</button></div>').join(''):'<div class="box empty">ما في نتائج مسجلة لسه 📊</div>';
 let avg=results.length?Math.round(results.reduce((a,r)=>a+r.mark,0)/results.length):0;
 let byClass=c=>students.filter(s=>s.cls==c).length,byTrack=c=>students.filter(s=>s.track==c).length;
-el('reportBox').innerHTML='<h3>🏫 '+settings.name+'</h3>📍 '+settings.place+'<hr><br>👩‍🎓 الطالبات: <b>'+students.length+'</b><br>أول: '+byClass('أول ثانوي')+'، تاني: '+byClass('تاني ثانوي')+'، تالت: '+byClass('تالت ثانوي')+'<br>علمي: '+byTrack('علمي')+'، أدبي: '+byTrack('أدبي')+'، حاسوب: '+byTrack('حاسوب')+'<br><br>👩‍🏫 المعلمين: <b>'+teachers.length+'</b><br><br>💰 المدفوع: <b>'+paid.toLocaleString()+' جنيه</b><br>⏳ المتبقي: <b>'+remain.toLocaleString()+' جنيه</b><br><br>📊 النتائج المسجلة: <b>'+results.length+'</b><br>متوسط الدرجات: <b>'+avg+'/100</b>';
+el('reportBox').innerHTML='<h3>🏫 '+settings.name+'</h3>📍 '+settings.place+'<hr><br>👩‍🎓 الطالبات: <b>'+students.length+'</b><br>أول: '+byClass('أول ثانوي')+'، تاني: '+byClass('تاني ثانوي')+'، تالت: '+byClass('تالت ثانوي')+'<br>عام، أولى وتانية: '+byTrack('عام')+'<br>تالتة علمي: '+byTrack('علمي')+'، أدبي: '+byTrack('أدبي')+'، حاسوب: '+byTrack('حاسوب')+'<br><br>👩‍🏫 المعلمين: <b>'+teachers.length+'</b><br><br>💰 المدفوع: <b>'+paid.toLocaleString()+' جنيه</b><br>⏳ المتبقي: <b>'+remain.toLocaleString()+' جنيه</b><br><br>📊 النتائج المسجلة: <b>'+results.length+'</b><br>متوسط الدرجات: <b>'+avg+'/100</b>';
 }
 renderAll();
 </script>
