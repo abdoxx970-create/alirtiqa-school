@@ -26,8 +26,13 @@ main{padding:16px;max-width:900px;margin:auto;display:grid;gap:16px}
 .menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .item{background:#fff;border:none;border-radius:20px;padding:22px 12px;font-size:16px;font-weight:bold;color:#4c1d95;cursor:pointer}
 .item span{display:block;font-size:34px;margin-bottom:9px}
-.box{background:#fff;border-radius:20px;padding:20px;line-height:2}
+.box{background:#fff;border-radius:20px;padding:20px;line-height:1.8}
 .logout{background:#fff;color:#6d28d9}
+.student{background:#fff;border-radius:18px;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.student small{color:#666;line-height:1.8}
+.del{background:#fee2e2;color:#dc2626;border:none;padding:10px 14px;border-radius:12px;font-weight:bold;cursor:pointer}
+.back{background:#ede9fe;color:#5b21b6}
+.empty{text-align:center;color:#888;padding:25px}
 </style>
 </head>
 <body>
@@ -37,32 +42,26 @@ main{padding:16px;max-width:900px;margin:auto;display:grid;gap:16px}
 <h1>مدرسة الارتقاء الثانوية بنات</h1>
 <p class="slogan">نرتقي .. نتعلم .. نحقق المستقبل</p>
 <p>📍 سنار، حي 21</p>
-<select id="role">
-<option>الإدارة</option>
-<option>شؤون الطالبات</option>
-<option>الكنترول والنتائج</option>
-<option>المالية</option>
-</select>
+<select id="role"><option>الإدارة</option><option>شؤون الطالبات</option><option>الكنترول والنتائج</option><option>المالية</option></select>
 <input id="user" placeholder="اسم المستخدم">
 <input id="pass" type="password" placeholder="كلمة المرور">
 <button class="btn" onclick="login()">تسجيل الدخول</button>
 <p class="demo">للتجربة: المستخدم admin<br>كلمة المرور 1234</p>
 </div>
 </section>
+
 <section id="dashView" class="hidden">
-<header>
-<h2>🎓 مدرسة الارتقاء الثانوية بنات</h2>
-<p>نرتقي .. نتعلم .. نحقق المستقبل<br>مرحباً، <b id="who"></b></p>
-</header>
+<header><h2>🎓 مدرسة الارتقاء الثانوية بنات</h2>
+<p>نرتقي .. نتعلم .. نحقق المستقبل<br>مرحباً، <b id="who"></b></p></header>
 <main>
 <div class="stats">
-<div class="stat"><span>👩‍🎓</span><b>0</b><p>طالبة</p></div>
+<div class="stat"><span>👩‍🎓</span><b id="studentCount">0</b><p>طالبة</p></div>
 <div class="stat"><span>👩‍🏫</span><b>0</b><p>معلمة</p></div>
 <div class="stat"><span>📚</span><b>3</b><p>أول، تاني، تالت</p></div>
 <div class="stat"><span>🧭</span><b>3</b><p>علمي، أدبي، حاسوب</p></div>
 </div>
 <div class="menu">
-<button class="item" onclick="soon('الطالبات')"><span>👩‍🎓</span>الطالبات</button>
+<button class="item" onclick="showStudents()"><span>👩‍🎓</span>الطالبات</button>
 <button class="item" onclick="soon('المعلمين')"><span>👩‍🏫</span>المعلمين</button>
 <button class="item" onclick="soon('المالية والرسوم')"><span>💰</span>المالية والرسوم</button>
 <button class="item" onclick="soon('النتائج')"><span>📊</span>النتائج</button>
@@ -73,18 +72,50 @@ main{padding:16px;max-width:900px;margin:auto;display:grid;gap:16px}
 <button class="btn logout" onclick="logout()">تسجيل الخروج</button>
 </main>
 </section>
+
+<section id="studentsView" class="hidden">
+<header><h2>👩‍🎓 الطالبات</h2><p>إضافة وبحث وإدارة طالبات المدرسة</p></header>
+<main>
+<form class="box" onsubmit="addStudent(event)">
+<h3>➕ إضافة طالبة</h3>
+<input id="sName" placeholder="اسم الطالبة الكامل" required>
+<select id="sClass" required><option value="">الصف</option><option>أول ثانوي</option><option>تاني ثانوي</option><option>تالت ثانوي</option></select>
+<select id="sTrack" required><option value="">المساق</option><option>علمي</option><option>أدبي</option><option>حاسوب</option></select>
+<input id="sPhone" placeholder="رقم ولي الأمر">
+<button class="btn">إضافة الطالبة</button>
+</form>
+<input id="search" placeholder="🔍 ابحث باسم الطالبة" oninput="renderStudents()">
+<div id="studentsList" style="display:grid;gap:12px"></div>
+<button class="btn back" onclick="backHome()">⬅️ رجوع للوحة التحكم</button>
+</main>
+</section>
+
 <script>
+let students=JSON.parse(localStorage.getItem('irtiqaStudents'))||[];
+function save(){localStorage.setItem('irtiqaStudents',JSON.stringify(students))}
 function login(){
 if(document.getElementById('user').value.trim()!=='admin'||document.getElementById('pass').value.trim()!=='1234'){alert('اسم المستخدم أو كلمة المرور غلط');return}
 document.getElementById('who').textContent=document.getElementById('role').value;
 document.getElementById('loginView').classList.add('hidden');
 document.getElementById('dashView').classList.remove('hidden');
+renderStudents();
 }
-function logout(){
-document.getElementById('dashView').classList.add('hidden');
-document.getElementById('loginView').classList.remove('hidden');
+function logout(){document.getElementById('dashView').classList.add('hidden');document.getElementById('studentsView').classList.add('hidden');document.getElementById('loginView').classList.remove('hidden')}
+function soon(n){document.getElementById('msg').innerHTML='قسم <b>'+n+'</b> جاي في مرحلتو 🔥'}
+function showStudents(){document.getElementById('dashView').classList.add('hidden');document.getElementById('studentsView').classList.remove('hidden');renderStudents()}
+function backHome(){document.getElementById('studentsView').classList.add('hidden');document.getElementById('dashView').classList.remove('hidden');renderStudents()}
+function addStudent(e){
+e.preventDefault();
+students.unshift({id:Date.now(),name:document.getElementById('sName').value,cls:document.getElementById('sClass').value,track:document.getElementById('sTrack').value,phone:document.getElementById('sPhone').value});
+save();e.target.reset();renderStudents();alert('تمت إضافة الطالبة ✅');
 }
-function soon(name){document.getElementById('msg').innerHTML='قسم <b>'+name+'</b> جاي في المرحلة الجاية 🔥'}
+function deleteStudent(id){if(confirm('متأكد عايز تحذف الطالبة دي؟')){students=students.filter(s=>s.id!==id);save();renderStudents()}}
+function renderStudents(){
+document.getElementById('studentCount').textContent=students.length;
+const q=document.getElementById('search')?document.getElementById('search').value.trim():'';
+const list=students.filter(s=>s.name.includes(q));
+document.getElementById('studentsList').innerHTML=list.length?list.map(s=>'<div class="student"><div><b>'+s.name+'</b><br><small>'+s.cls+'، '+s.track+'<br>📞 '+(s.phone||'بدون رقم')+'</small></div><button class="del" onclick="deleteStudent('+s.id+')">حذف</button></div>').join(''):'<div class="box empty">ما في طالبات لسه، ضيف أول طالبة من فوق 👩‍🎓</div>';
+}
 </script>
 </body>
 </html>
