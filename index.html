@@ -65,12 +65,12 @@ main{padding:16px;max-width:900px;margin:auto;display:grid;gap:16px}
 </main></section>
 
 <section id="studentsView" class="hidden">
-<header><h2>👩‍🎓 الطالبات</h2><p>المساق بيظهر لتالتة بس</p></header><main>
+<header><h2>👩‍🎓 الطالبات</h2><p>المساق بيظهر لتالتة بس، وكل الحقول إجبارية</p></header><main>
 <form class="box" onsubmit="addStudent(event)"><h3>➕ إضافة طالبة</h3>
 <input id="sName" placeholder="اسم الطالبة الكامل" required>
 <select id="sClass" required onchange="toggleTrack()"><option value="">الصف</option><option>أول ثانوي</option><option>تاني ثانوي</option><option>تالت ثانوي</option></select>
 <select id="sTrack" class="hidden"><option value="">اختار المساق</option><option>علمي</option><option>أدبي</option><option>حاسوب</option></select>
-<input id="sPhone" placeholder="رقم ولي الأمر"><button class="btn">إضافة الطالبة</button></form>
+<input id="sPhone" type="tel" placeholder="رقم ولي الأمر" required><button class="btn">إضافة الطالبة</button></form>
 <input id="search" placeholder="🔍 ابحث باسم الطالبة" oninput="renderAll()">
 <div id="studentsList" class="list"></div>
 <button class="btn back" onclick="backHome()">⬅️ رجوع</button></main></section>
@@ -80,8 +80,8 @@ main{padding:16px;max-width:900px;margin:auto;display:grid;gap:16px}
 <form class="box" onsubmit="addTeacher(event)"><h3>➕ إضافة معلم / معلمة</h3>
 <input id="tName" placeholder="الاسم الكامل" required>
 <input id="tSubject" placeholder="المادة، مثال: رياضيات" required>
-<select id="tClass"><option value="">بيدرس ياتو صف؟</option><option>أول ثانوي</option><option>تاني ثانوي</option><option>تالت ثانوي</option><option>كل الصفوف</option></select>
-<input id="tPhone" placeholder="رقم الهاتف"><button class="btn">إضافة المعلم</button></form>
+<select id="tClass" required><option value="">بيدرس ياتو صف؟</option><option>أول ثانوي</option><option>تاني ثانوي</option><option>تالت ثانوي</option><option>كل الصفوف</option></select>
+<input id="tPhone" type="tel" placeholder="رقم الهاتف" required><button class="btn">إضافة المعلم</button></form>
 <input id="tSearch" placeholder="🔍 ابحث بالاسم أو المادة" oninput="renderAll()">
 <div id="teachersList" class="list"></div>
 <button class="btn back" onclick="backHome()">⬅️ رجوع</button></main></section>
@@ -121,9 +121,9 @@ main{padding:16px;max-width:900px;margin:auto;display:grid;gap:16px}
 <section id="settingsView" class="hidden">
 <header><h2>⚙️ الإعدادات</h2><p>بيانات المدرسة</p></header><main>
 <form class="box" onsubmit="saveSettings(event)"><h3>🏫 بيانات المدرسة</h3>
-<input id="setName" placeholder="اسم المدرسة">
-<input id="setSlogan" placeholder="شعار المدرسة">
-<input id="setPlace" placeholder="الموقع">
+<input id="setName" placeholder="اسم المدرسة" required>
+<input id="setSlogan" placeholder="شعار المدرسة" required>
+<input id="setPlace" placeholder="الموقع" required>
 <button class="btn">حفظ الإعدادات</button></form>
 <div class="box"><h3>⚠️ منطقة الخطر</h3><p>حذف كل البيانات التجريبية من الجهاز ده.</p>
 <button class="btn" style="background:#dc2626" onclick="clearAll()">حذف كل البيانات</button></div>
@@ -142,13 +142,13 @@ function logout(){document.querySelectorAll('section').forEach(s=>s.classList.ad
 function showView(v){el('dashView').classList.add('hidden');el(v).classList.remove('hidden');renderAll()}
 function backHome(){document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));el('dashView').classList.remove('hidden');renderAll()}
 function toggleTrack(){if(el('sClass').value=='تالت ثانوي'){el('sTrack').classList.remove('hidden')}else{el('sTrack').classList.add('hidden');el('sTrack').value=''}}
-function addStudent(e){e.preventDefault();let cls=el('sClass').value;let track=el('sTrack').value;if(cls=='تالت ثانوي'&&!track){alert('طالبة تالتة لازم تختار ليها مساق');return}if(cls!='تالت ثانوي')track='عام';students.unshift({id:Date.now(),name:el('sName').value,cls:cls,track:track,phone:el('sPhone').value});save();e.target.reset();toggleTrack();renderAll();alert('تمت إضافة الطالبة ✅')}
-function addTeacher(e){e.preventDefault();teachers.unshift({id:Date.now(),name:el('tName').value,subject:el('tSubject').value,cls:el('tClass').value,phone:el('tPhone').value});save();e.target.reset();renderAll();alert('تمت إضافة المعلم ✅')}
+function addStudent(e){e.preventDefault();let cls=el('sClass').value;let track=el('sTrack').value;if(cls=='تالت ثانوي'&&!track){alert('طالبة تالتة لازم تختار ليها مساق');return}if(cls!='تالت ثانوي')track='عام';students.unshift({id:Date.now(),name:el('sName').value.trim(),cls:cls,track:track,phone:el('sPhone').value.trim()});save();e.target.reset();toggleTrack();renderAll();alert('تمت إضافة الطالبة ✅')}
+function addTeacher(e){e.preventDefault();teachers.unshift({id:Date.now(),name:el('tName').value.trim(),subject:el('tSubject').value.trim(),cls:el('tClass').value,phone:el('tPhone').value.trim()});save();e.target.reset();renderAll();alert('تمت إضافة المعلم ✅')}
 function addPayment(e){e.preventDefault();payments.unshift({id:Date.now(),student:el('pStudent').value,total:+el('pTotal').value,paid:+el('pPaid').value});save();e.target.reset();renderAll();alert('تم تسجيل الرسوم ✅')}
 function grade(m){return m>=90?'ممتاز 🌟':m>=80?'جيد جداً':m>=70?'جيد':m>=60?'مقبول':m>=50?'ناجح':'راسب'}
-function addResult(e){e.preventDefault();results.unshift({id:Date.now(),student:el('rStudent').value,subject:el('rSubject').value,mark:+el('rMark').value});save();e.target.reset();renderAll();alert('تم تسجيل النتيجة ✅')}
+function addResult(e){e.preventDefault();results.unshift({id:Date.now(),student:el('rStudent').value,subject:el('rSubject').value.trim(),mark:+el('rMark').value});save();e.target.reset();renderAll();alert('تم تسجيل النتيجة ✅')}
 function del(type,id){if(!confirm('متأكد من الحذف؟'))return;if(type=='s')students=students.filter(x=>x.id!=id);if(type=='t')teachers=teachers.filter(x=>x.id!=id);if(type=='p')payments=payments.filter(x=>x.id!=id);if(type=='r')results=results.filter(x=>x.id!=id);save();renderAll()}
-function saveSettings(e){e.preventDefault();settings={name:el('setName').value||settings.name,slogan:el('setSlogan').value||settings.slogan,place:el('setPlace').value||settings.place};save();renderAll();alert('تم حفظ الإعدادات ✅')}
+function saveSettings(e){e.preventDefault();settings={name:el('setName').value.trim(),slogan:el('setSlogan').value.trim(),place:el('setPlace').value.trim()};save();renderAll();alert('تم حفظ الإعدادات ✅')}
 function clearAll(){if(confirm('حتحذف كل البيانات، متأكد؟')){localStorage.clear();location.reload()}}
 function options(){let o='<option value="">اختار الطالبة</option>'+students.map(s=>'<option>'+s.name+'</option>').join('');el('pStudent').innerHTML=o;el('rStudent').innerHTML=o}
 function renderAll(){
