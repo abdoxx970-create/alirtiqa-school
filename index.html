@@ -17,7 +17,7 @@ main{padding:16px;max-width:900px;margin:auto;display:grid;gap:16px}
 .item{background:#fff;border:none;border-radius:20px;padding:22px 12px;font-weight:bold;color:#4c1d95;cursor:pointer}
 .item span{display:block;font-size:34px;margin-bottom:9px}
 .box{background:#fff;border-radius:20px;padding:20px;line-height:2}.back{background:#ede9fe;color:#5b21b6}.logout{background:#fff;color:#6d28d9}
-.person{background:#fff;border-radius:18px;padding:16px;display:flex;justify-content:space-between;gap:10px}
+.person{background:#fff;border-radius:18px;padding:16px;display:flex;justify-content:space-between;gap:10px;align-items:center}
 .person small{color:#666;line-height:1.9}.actions{display:grid;gap:8px;min-width:92px}
 .del{background:#fee2e2;color:#dc2626;border:none;padding:10px;border-radius:12px;font-weight:bold}
 .edit{background:#ede9fe;color:#6d28d9;border:none;padding:10px;border-radius:12px;font-weight:bold}
@@ -26,6 +26,7 @@ main{padding:16px;max-width:900px;margin:auto;display:grid;gap:16px}
 .subjects{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .filters{display:flex;flex-wrap:wrap;gap:8px}.filters button{flex:1;padding:12px 6px;border:none;border-radius:12px;background:#fff;color:#5b21b6;font-weight:bold;cursor:pointer}
 .filters button.on{background:#7c3aed;color:#fff}
+.attSel{width:130px;margin:0}
 #modal{position:fixed;inset:0;background:rgba(36,20,61,.55);display:flex;align-items:center;justify-content:center;padding:22px;z-index:99}
 .modalCard{background:#fff;width:100%;max-width:360px;border-radius:26px;padding:28px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25)}
 .modalIcon{width:74px;height:74px;margin:auto;border-radius:50%;background:#ede9fe;display:flex;align-items:center;justify-content:center;font-size:38px}
@@ -44,7 +45,6 @@ main{padding:16px;max-width:900px;margin:auto;display:grid;gap:16px}
 <select id="role"><option>الإدارة</option><option>شؤون الطالبات</option><option>الكنترول والنتائج</option><option>المالية</option></select>
 <input id="user" placeholder="اسم المستخدم"><input id="pass" type="password" placeholder="كلمة المرور">
 <button class="btn" onclick="login()">تسجيل الدخول</button>
-<a class="wa" target="_blank" href="https://wa.me/249996101895?text=سلام،%20شفت%20نظام%20مدرسة%20الارتقاء%20وداير%20نظام%20زيّو">💬 تواصل مع المصمم</a>
 </div></section>
 
 <section id="dashView" class="hidden">
@@ -54,14 +54,14 @@ main{padding:16px;max-width:900px;margin:auto;display:grid;gap:16px}
 <div class="stat">💰<b id="cM">0</b>رسوم اتحصّلت</div><div class="stat">💵<b id="cSal">0</b>رواتب اتدفعت</div></div>
 <div class="menu" id="menu"></div>
 <button class="btn logout" onclick="logout()">تسجيل الخروج</button>
-<a class="wa" target="_blank" href="https://wa.me/249996101895?text=سلام،%20شفت%20نظام%20مدرسة%20الارتقاء%20وداير%20نظام%20زيّو">💬 تواصل مع المصمم</a>
+<a id="designerBtn" class="wa hidden" target="_blank" href="https://wa.me/249996101895?text=سلام،%20شفت%20نظام%20مدرسة%20الارتقاء%20وداير%20نظام%20زيّو">💬 تواصل مع المصمم</a>
 </main></section>
 
 <section id="studentsView" class="hidden"><header><h2>👩‍🎓 الطالبات</h2></header><main>
 <form class="box" onsubmit="addStudent(event)"><h3 id="sTitle">➕ تسجيل طالبة جديدة</h3>
 <input id="sName" placeholder="اسم الطالبة ثلاثي أو رباعي" required>
 <select id="sClass" required onchange="toggleTrack()"><option value="">الصف</option><option>أول ثانوي</option><option>تاني ثانوي</option><option>تالت ثانوي</option></select>
-<select id="sTrack" class="hidden"><option value="">المساق</option><option>علمي</option><option>أدبي</option><option>حاسوب</option></select>
+<select id="sTrack" class="hidden"><option value="">المساق</option><option>علمي أحياء</option><option>علمي هندسية</option><option>أدبي</option></select>
 <label>تاريخ الميلاد</label><input id="sBirth" type="date" required>
 <input id="sGuardian" placeholder="اسم ولي الأمر" required>
 <select id="sRelation" required><option value="">صلة ولي الأمر</option><option>الأب</option><option>الأم</option><option>الأخ</option><option>الأخت</option><option>العم</option><option>الخال</option><option>أخرى</option></select>
@@ -83,14 +83,13 @@ main{padding:16px;max-width:900px;margin:auto;display:grid;gap:16px}
 <input id="tSearch" placeholder="🔍 ابحث بالاسم أو المادة" oninput="renderAll()"><div id="teachersList" class="list"></div>
 <button class="btn back" onclick="backHome()">⬅️ رجوع</button></main></section>
 
-<section id="attendanceView" class="hidden"><header><h2>✅ الحضور والغياب</h2></header><main>
+<section id="attendanceView" class="hidden"><header><h2>✅ حضور الفصل</h2><p>اختار الفصل، علّم الغايبة، واحفظ</p></header><main>
 <div class="stats"><div class="stat">✅<b id="presentCount">0</b>حاضر</div><div class="stat">❌<b id="absentCount">0</b>غائب</div></div>
-<form class="box" onsubmit="addAttendance(event)"><h3 id="aTitle">➕ تسجيل حضور</h3>
-<select id="aType" required onchange="renderAll()"><option value="">النوع</option><option>طالبة</option><option>معلم</option></select>
-<select id="aName" required></select><input id="aDate" type="date" required>
-<select id="aStatus" required><option value="">الحالة</option><option>حاضر</option><option>غائب</option><option>إذن</option><option>متأخر</option></select>
-<button class="btn" id="aBtn">تسجيل الحضور</button></form>
-<input id="aSearch" placeholder="🔍 ابحث بالاسم أو التاريخ" oninput="renderAll()"><div id="attendanceList" class="list"></div>
+<div class="filters" id="aFilters"></div>
+<div class="box"><label>📅 تاريخ اليوم</label><input id="aDate" type="date" onchange="renderAll()">
+<div id="aSheet" class="list"></div>
+<button class="btn" onclick="saveAttendance()">💾 حفظ حضور الفصل</button></div>
+<h3>غياب اليوم المسجل:</h3><div id="attendanceList" class="list"></div>
 <button class="btn back" onclick="backHome()">⬅️ رجوع</button></main></section>
 
 <section id="timetableView" class="hidden"><header><h2>🗓️ الجدول الدراسي</h2></header><main>
@@ -138,7 +137,7 @@ main{padding:16px;max-width:900px;margin:auto;display:grid;gap:16px}
 <div class="filters" id="rFilters"></div>
 <button class="btn" onclick="printClassResults()">🖨️ طباعة نتائج الصف المختار</button>
 <form class="box" onsubmit="addResult(event)"><h3 id="rTitle">➕ تسجيل نتيجة طالبة</h3>
-<select id="rStudent" required></select>
+<select id="rStudent" required onchange="renderSubjects()"></select>
 <select id="rTerm" required><option value="">الفصل الدراسي</option><option>الفصل الأول</option><option>الفصل الثاني</option><option>النتيجة النهائية</option></select>
 <input id="rYear" placeholder="السنة الدراسية، مثال: 2026/2027" required>
 <p>درجة كل مادة من 100، والما عندها خليها فاضية:</p><div class="subjects" id="subjectInputs"></div>
@@ -146,8 +145,16 @@ main{padding:16px;max-width:900px;margin:auto;display:grid;gap:16px}
 <input id="rSearch" placeholder="🔍 ابحث بالطالبة أو الفصل" oninput="renderAll()"><div id="resultsList" class="list"></div>
 <button class="btn back" onclick="backHome()">⬅️ رجوع</button></main></section>
 
-<section id="reportsView" class="hidden"><header><h2>📄 التقارير</h2></header><main>
-<div class="box" id="reportBox"></div><button class="btn" onclick="window.print()">🖨️ طباعة التقرير</button>
+<section id="reportsView" class="hidden"><header><h2>📄 التقارير</h2><p>اختار التقرير الداير تطبعو</p></header><main>
+<div class="menu">
+<button class="item" onclick="printReport('students')"><span>👩‍🎓</span>تقرير الطالبات</button>
+<button class="item" onclick="printReport('teachers')"><span>👩‍🏫</span>تقرير المعلمين</button>
+<button class="item" onclick="printReport('finance')"><span>💰</span>تقرير المالية</button>
+<button class="item" onclick="printReport('salaries')"><span>💵</span>تقرير الرواتب</button>
+<button class="item" onclick="printReport('results')"><span>📊</span>تقرير النتائج</button>
+<button class="item" onclick="printReport('attendance')"><span>✅</span>تقرير الحضور</button>
+</div>
+<div class="box" id="reportBox"></div>
 <button class="btn back" onclick="backHome()">⬅️ رجوع</button></main></section>
 
 <section id="settingsView" class="hidden"><header><h2>⚙️ الإعدادات والحسابات</h2></header><main>
@@ -165,15 +172,22 @@ main{padding:16px;max-width:900px;margin:auto;display:grid;gap:16px}
 <button class="btn back" onclick="backHome()">⬅️ رجوع</button></main></section>
 
 <script>
-let subjects=['التربية الإسلامية','اللغة العربية','اللغة الإنجليزية','الرياضيات','الفيزياء','الكيمياء','الأحياء','الحاسوب'];
 let L=(k,d)=>JSON.parse(localStorage.getItem(k))||d;
 let students=L('irtiqaStudents',[]),teachers=L('irtiqaTeachers',[]),payments=L('irtiqaPayments',[]),
 salaries=L('irtiqaSalaries',[]),results=L('irtiqaResults',[]),attendance=L('irtiqaAttendance',[]),
 timetable=L('irtiqaTimetable',[]),
 settings=L('irtiqaSettings',{name:'مدرسة الارتقاء الثانوية بنات',slogan:'نرتقي .. نتعلم .. نحقق المستقبل',place:'سنار، حي 21'}),
 accounts=L('irtiqaAccounts',{'الإدارة':{user:'admin',pass:'1234'},'شؤون الطالبات':{user:'students',pass:'1111'},'الكنترول والنتائج':{user:'control',pass:'2222'},'المالية':{user:'finance',pass:'3333'}});
-let roles=Object.keys(accounts),E={},rFilter='الكل',modalCb=null;
+let roles=Object.keys(accounts),E={},rFilter='الكل',aFilter='أول ثانوي',modalCb=null,curSubjects=[];
 let el=id=>document.getElementById(id),v=id=>el(id).value.trim();
+function subjectsFor(s){
+let common=['التربية الإسلامية','اللغة العربية','اللغة الإنجليزية','الرياضيات'];
+if(!s||s.cls!='تالت ثانوي')return[...common,'الفيزياء','الكيمياء','الأحياء','الحاسوب'];
+if(s.track=='علمي أحياء')return[...common,'الفيزياء','الكيمياء','الأحياء','الحاسوب'];
+if(s.track=='علمي هندسية')return[...common,'الفيزياء','الكيمياء','العلوم الهندسية','الحاسوب'];
+return[...common,'التاريخ','الجغرافيا','الدراسات الإسلامية','الأدب الإنجليزي']}
+function renderSubjects(){let s=students.find(x=>x.name==v('rStudent'));curSubjects=subjectsFor(s);
+el('subjectInputs').innerHTML=curSubjects.map((x,i)=>`<input id="sub${i}" type="number" min="0" max="100" placeholder="${x}">`).join('')}
 function msg(t,cb){el('modalText').textContent=t;el('modalIcon').textContent=t.includes('✅')?'✅':t.includes('حذف')?'🗑️':'⚠️';
 el('modalCancel').classList.toggle('hidden',!cb);el('modalOk').textContent=cb?'أيوه، متأكد':'حسناً';
 modalCb=cb||null;el('modal').classList.remove('hidden')}
@@ -182,15 +196,19 @@ function save(){let d={irtiqaStudents:students,irtiqaTeachers:teachers,irtiqaPay
 let menu=[['studentsView','👩‍🎓','الطالبات','الإدارة,شؤون الطالبات,الكنترول والنتائج'],['teachersView','👩‍🏫','المعلمين','الإدارة,شؤون الطالبات'],['attendanceView','✅','الحضور والغياب','الإدارة,شؤون الطالبات'],['timetableView','🗓️','الجدول الدراسي','الإدارة,شؤون الطالبات,الكنترول والنتائج'],['financeView','💰','المالية والرسوم','الإدارة,المالية'],['salariesView','💵','رواتب المعلمين','الإدارة,المالية'],['resultsView','📊','النتائج','الإدارة,الكنترول والنتائج'],['reportsView','📄','التقارير',roles.join(',')],['settingsView','⚙️','الإعدادات والحسابات','الإدارة']];
 el('menu').innerHTML=menu.map(m=>`<button class="item perm" data-allow="${m[3]}" onclick="showView('${m[0]}')"><span>${m[1]}</span>${m[2]}</button>`).join('');
 el('accBox').innerHTML=roles.map((r,i)=>`<label>${r}</label><input id="au${i}" placeholder="اسم المستخدم" required><input id="ap${i}" placeholder="كلمة المرور" required>`).join('');
-el('subjectInputs').innerHTML=subjects.map((s,i)=>`<input id="sub${i}" type="number" min="0" max="100" placeholder="${s}">`).join('');
-let rFilters=['الكل','أول ثانوي','تاني ثانوي','تالت علمي','تالت أدبي','تالت حاسوب'];
-function setRFilter(f){rFilter=f;renderAll()}
-function inFilter(s){if(!s)return rFilter=='الكل';if(rFilter=='الكل')return true;
-if(rFilter.startsWith('تالت '))return s.cls=='تالت ثانوي'&&s.track==rFilter.split(' ')[1];
-return s.cls==rFilter}
+el('aDate').value=new Date().toISOString().slice(0,10);
+let classFilters=['أول ثانوي','تاني ثانوي','تالت علمي أحياء','تالت علمي هندسية','تالت أدبي'];
+let rFilters=['الكل',...classFilters];
+function setRFilter(f){rFilter=f;renderAll();renderSubjects()}
+function setAFilter(f){aFilter=f;renderAll()}
+function matchFilter(s,f){if(f=='الكل')return true;
+if(f.startsWith('تالت '))return s.cls=='تالت ثانوي'&&s.track==f.slice(5);
+return s.cls==f}
+function inFilter(s){return s?matchFilter(s,rFilter):rFilter=='الكل'}
 function login(){let role=v('role'),a=accounts[role];if(v('user')!==a.user||v('pass')!==a.pass){msg('اسم المستخدم أو كلمة المرور غلط');return}
 el('who').textContent=role;document.querySelectorAll('.perm').forEach(b=>b.classList.toggle('hidden',!b.dataset.allow.split(',').includes(role)));
-el('loginView').classList.add('hidden');el('dashView').classList.remove('hidden');renderAll()}
+el('designerBtn').classList.toggle('hidden',role!='الإدارة');
+el('loginView').classList.add('hidden');el('dashView').classList.remove('hidden');renderAll();renderSubjects()}
 function logout(){document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));el('loginView').classList.remove('hidden')}
 function showView(x){el('dashView').classList.add('hidden');el(x).classList.remove('hidden');renderAll()}
 function backHome(){document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));el('dashView').classList.remove('hidden');renderAll()}
@@ -210,10 +228,12 @@ function editStudent(id){let s=students.find(x=>x.id==id);E.s=id;el('sName').val
 function addTeacher(e){e.preventDefault();if(teachers.some(t=>t.name==v('tName')&&t.id!=E.t))return msg('المعلم ده مسجل قبل كده');
 put(teachers,{name:v('tName'),subject:v('tSubject'),cls:v('tClass'),qual:v('tQual'),type:v('tType'),hire:v('tHire'),phone:v('tPhone'),address:v('tAddress')},'t',e,'تم تسجيل المعلم ✅');el('tBtn').textContent='تسجيل المعلم';el('tTitle').textContent='➕ تسجيل معلم'}
 function editTeacher(id){let t=teachers.find(x=>x.id==id);E.t=id;el('tName').value=t.name;el('tSubject').value=t.subject;el('tClass').value=t.cls;el('tQual').value=t.qual||'';el('tType').value=t.type||'';el('tHire').value=t.hire||'';el('tPhone').value=t.phone;el('tAddress').value=t.address||'';el('tBtn').textContent='💾 حفظ التعديل';el('tTitle').textContent='✏️ تعديل ملف المعلم';scrollTo(0,0)}
-function addAttendance(e){e.preventDefault();let d={type:v('aType'),name:v('aName'),date:v('aDate'),status:v('aStatus')};
-if(attendance.some(a=>a.name==d.name&&a.date==d.date&&a.id!=E.a))return msg('الحضور ده مسجل في نفس اليوم، عدّلو بدل ما تكررو');
-put(attendance,d,'a',e,'تم تسجيل الحضور ✅');el('aBtn').textContent='تسجيل الحضور';el('aTitle').textContent='➕ تسجيل حضور'}
-function editAttendance(id){let a=attendance.find(x=>x.id==id);E.a=id;el('aType').value=a.type;renderAll();el('aName').value=a.name;el('aDate').value=a.date;el('aStatus').value=a.status;el('aBtn').textContent='💾 حفظ التعديل';el('aTitle').textContent='✏️ تعديل الحضور';scrollTo(0,0)}
+function saveAttendance(){let date=v('aDate');if(!date)return msg('اختار تاريخ اليوم أول');
+let list=students.filter(s=>matchFilter(s,aFilter));
+if(!list.length)return msg('ما في طالبات مسجلات في '+aFilter);
+list.forEach((s,i)=>{let status=el('att'+i).value,old=attendance.find(a=>a.name==s.name&&a.date==date);
+if(old)old.status=status;else attendance.unshift({id:Date.now()+i,type:'طالبة',name:s.name,cls:aFilter,date,status})});
+save();renderAll();msg('تم حفظ حضور '+aFilter+' ✅')}
 function addTimetable(e){e.preventDefault();let d={cls:v('ttClass'),day:v('ttDay'),period:v('ttPeriod'),subject:v('ttSubject'),teacher:v('ttTeacher')};
 if(timetable.some(t=>t.cls==d.cls&&t.day==d.day&&t.period==d.period&&t.id!=E.tt))return msg('في حصة للصف ده في نفس الوقت');
 if(timetable.some(t=>t.teacher==d.teacher&&t.day==d.day&&t.period==d.period&&t.id!=E.tt))return msg('المعلم ده عندو حصة تانية في نفس الوقت');
@@ -233,12 +253,12 @@ function editSalary(id){let s=salaries.find(x=>x.id==id);E.sal=id;el('salTeacher
 let grade=m=>m>=90?'ممتاز 🌟':m>=80?'جيد جداً':m>=70?'جيد':m>=60?'مقبول':m>=50?'ناجح':'راسب';
 let marksOf=r=>r.marks||(r.subject?{[r.subject]:r.mark}:{});
 function calc(r){let a=Object.values(marksOf(r)),t=a.reduce((x,y)=>x+y,0);return{total:t,max:a.length*100,percent:a.length?Math.round(t/a.length):0}}
-function addResult(e){e.preventDefault();let marks={};subjects.forEach((s,i)=>{if(el('sub'+i).value!=='')marks[s]=+el('sub'+i).value});
+function addResult(e){e.preventDefault();let marks={};curSubjects.forEach((s,i)=>{if(el('sub'+i).value!=='')marks[s]=+el('sub'+i).value});
 if(!Object.keys(marks).length)return msg('اكتب درجة مادة واحدة على الأقل');
 let d={student:v('rStudent'),term:v('rTerm'),year:v('rYear'),marks};
 if(results.some(r=>r.student==d.student&&r.term==d.term&&r.year==d.year&&r.id!=E.r))return msg('نتيجة الطالبة دي في الفصل ده مسجلة، عدّلها');
-put(results,d,'r',e,'تم تسجيل النتيجة ✅');el('rBtn').textContent='تسجيل النتيجة';el('rTitle').textContent='➕ تسجيل نتيجة طالبة'}
-function editResult(id){let r=results.find(x=>x.id==id),m=marksOf(r);E.r=id;el('rStudent').value=r.student;el('rTerm').value=r.term||'';el('rYear').value=r.year||'';subjects.forEach((s,i)=>el('sub'+i).value=m[s]!==undefined?m[s]:'');el('rBtn').textContent='💾 حفظ التعديل';el('rTitle').textContent='✏️ تعديل نتيجة الطالبة';scrollTo(0,0)}
+put(results,d,'r',e,'تم تسجيل النتيجة ✅');renderSubjects();el('rBtn').textContent='تسجيل النتيجة';el('rTitle').textContent='➕ تسجيل نتيجة طالبة'}
+function editResult(id){let r=results.find(x=>x.id==id),m=marksOf(r);E.r=id;el('rStudent').value=r.student;renderSubjects();el('rTerm').value=r.term||'';el('rYear').value=r.year||'';curSubjects.forEach((s,i)=>el('sub'+i).value=m[s]!==undefined?m[s]:'');el('rBtn').textContent='💾 حفظ التعديل';el('rTitle').textContent='✏️ تعديل نتيجة الطالبة';scrollTo(0,0)}
 function del(type,id){msg('متأكد من الحذف؟',()=>{
 if(type=='s')students=students.filter(x=>x.id!=id);
 if(type=='t')teachers=teachers.filter(x=>x.id!=id);
@@ -249,11 +269,20 @@ if(type=='a')attendance=attendance.filter(x=>x.id!=id);
 if(type=='tt')timetable=timetable.filter(x=>x.id!=id);
 save();renderAll();msg('تم الحذف ✅')})}
 function printDoc(title,body){let w=open('','_blank');w.document.write(`<html dir="rtl"><head><meta charset="UTF-8"><style>@page{margin:10mm}body{font-family:Tahoma;text-align:center;padding:8px;line-height:1.55;font-size:14px}h1{color:#5b21b6;font-size:20px;margin:2px}h2,h3{margin:4px}p{margin:3px}.box{border:3px solid #7c3aed;border-radius:18px;padding:14px;max-width:700px;margin:auto}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:4px}</style></head><body><div class="box"><div style="font-size:32px">🎓</div><h1>${settings.name}</h1><p>${settings.slogan}، 📍 ${settings.place}</p><hr><h2>${title}</h2>${body}<hr><p>التاريخ: ${new Date().toLocaleDateString('ar')}، التوقيع: ....................</p></div><script>print()<\/script></body></html>`);w.document.close()}
+let tbl=(heads,rows)=>`<table><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.join('')}</table>`;
+function printReport(type){
+if(type=='students')printDoc('👩‍🎓 تقرير الطالبات',tbl(['الطالبة','الصف','ولي الأمر','الهاتف'],students.map(s=>`<tr><td>${s.name}</td><td>${s.cls}${s.cls=='تالت ثانوي'?' '+s.track:''}</td><td>${s.guardian||''}</td><td>${s.phone}</td></tr>`))+`<p>العدد الكلي: <b>${students.length}</b></p>`);
+if(type=='teachers')printDoc('👩‍🏫 تقرير المعلمين',tbl(['المعلم','المادة','الصف','الهاتف'],teachers.map(t=>`<tr><td>${t.name}</td><td>${t.subject}</td><td>${t.cls}</td><td>${t.phone}</td></tr>`))+`<p>العدد الكلي: <b>${teachers.length}</b></p>`);
+if(type=='finance'){let paid=payments.reduce((a,p)=>a+p.paid,0),rem=payments.reduce((a,p)=>a+payTotal(p)-p.paid,0);
+printDoc('💰 تقرير المالية',tbl(['الطالبة','الإجمالي','المدفوع','المتبقي'],payments.map(p=>`<tr><td>${p.student}</td><td>${payTotal(p).toLocaleString()}</td><td>${p.paid.toLocaleString()}</td><td>${(payTotal(p)-p.paid).toLocaleString()}</td></tr>`))+`<p>المدفوع: <b>${paid.toLocaleString()} جنيه</b>، المتبقي: <b>${rem.toLocaleString()} جنيه</b></p>`)}
+if(type=='salaries')printDoc('💵 تقرير الرواتب',tbl(['المعلم','الشهر','الصافي','الحالة'],salaries.map(s=>`<tr><td>${s.teacher}</td><td>${s.month}</td><td>${salNet(s).toLocaleString()}</td><td>${s.status}</td></tr>`)));
+if(type=='results')printDoc('📊 تقرير النتائج',tbl(['الطالبة','المجموع','النسبة','التقدير'],[...results].sort((a,b)=>calc(b).percent-calc(a).percent).map(r=>{let c=calc(r);return`<tr><td>${r.student}</td><td>${c.total}/${c.max}</td><td>${c.percent}%</td><td>${grade(c.percent)}</td></tr>`})));
+if(type=='attendance')printDoc('✅ تقرير الحضور والغياب',tbl(['الاسم','الفصل','التاريخ','الحالة'],attendance.map(a=>`<tr><td>${a.name}</td><td>${a.cls||a.type||''}</td><td>${a.date}</td><td>${a.status}</td></tr>`)))}
 function printClassResults(){if(rFilter=='الكل')return msg('اختار الصف أو المساق أول، بعدين اطبع');
 let rows=students.filter(inFilter).map(s=>{let r=results.find(x=>x.student==s.name);return{s,r,c:r?calc(r):null}})
 .filter(x=>x.r).sort((a,b)=>b.c.percent-a.c.percent);
 if(!rows.length)return msg('ما في نتائج مسجلة لطالبات '+rFilter+' لسه');
-printDoc('📊 نتائج '+rFilter,`<table><tr><th>الترتيب</th><th>الطالبة</th><th>المجموع</th><th>النسبة</th><th>التقدير</th></tr>${rows.map((x,i)=>`<tr><td>${i+1}</td><td>${x.s.name}</td><td>${x.c.total}/${x.c.max}</td><td>${x.c.percent}%</td><td>${grade(x.c.percent)}</td></tr>`).join('')}</table>`)}
+printDoc('📊 نتائج '+rFilter,tbl(['الترتيب','الطالبة','المجموع','النسبة','التقدير'],rows.map((x,i)=>`<tr><td>${i+1}</td><td>${x.s.name}</td><td>${x.c.total}/${x.c.max}</td><td>${x.c.percent}%</td><td>${grade(x.c.percent)}</td></tr>`)))}
 function receipt(id){let p=payments.find(x=>x.id==id),t=payTotal(p);printDoc('🧾 إيصال دفع رسوم',`<p>الطالبة: <b>${p.student}</b></p><p>رسوم التسجيل: <b>${(p.reg||0).toLocaleString()} جنيه</b></p><p>الرسوم الدراسية: <b>${(p.fees!==undefined?p.fees:(p.total||0)).toLocaleString()} جنيه</b></p><p>الإجمالي: <b>${t.toLocaleString()} جنيه</b></p><p>المدفوع: <b>${p.paid.toLocaleString()} جنيه</b></p><p>المتبقي: <b>${(t-p.paid).toLocaleString()} جنيه</b></p>`)}
 function salaryReceipt(id){let s=salaries.find(x=>x.id==id);printDoc('🧾 إيصال راتب',`<p>المعلم: <b>${s.teacher}</b></p><p>راتب شهر: <b>${s.month}</b></p><p>الأساسي: <b>${(s.basic!==undefined?s.basic:(s.amount||0)).toLocaleString()} جنيه</b></p><p>البدلات: <b>${(s.allow||0).toLocaleString()} جنيه</b></p><p>الخصومات: <b>${(s.deduct||0).toLocaleString()} جنيه</b></p><h3>الصافي: ${salNet(s).toLocaleString()} جنيه</h3><p>${s.status}${s.method?'، '+s.method:''}${s.date?'، '+s.date:''}</p>${s.accNo?`<p>الحساب: <b>${s.accName}</b>، ${s.accNo}، ${s.bank}</p>`:''}`)}
 function certificate(id){let s=students.find(x=>x.id==id),r=results.find(x=>x.student==s.name);if(!r)return msg('الطالبة دي ما عندها نتيجة مسجلة لسه');
@@ -273,10 +302,10 @@ document.querySelectorAll('.sp').forEach(x=>x.textContent=settings.place);
 el('setName').value=settings.name;el('setSlogan').value=settings.slogan;el('setPlace').value=settings.place;
 roles.forEach((r,i)=>{el('au'+i).value=accounts[r].user;el('ap'+i).value=accounts[r].pass});
 el('rFilters').innerHTML=rFilters.map(f=>`<button class="${f==rFilter?'on':''}" onclick="setRFilter('${f}')">${f}</button>`).join('');
+el('aFilters').innerHTML=classFilters.map(f=>`<button class="${f==aFilter?'on':''}" onclick="setAFilter('${f}')">${f}</button>`).join('');
 fill('pStudent',students.map(s=>s.name),'اختار الطالبة');
 fill('rStudent',students.filter(inFilter).map(s=>s.name),'اختار الطالبة');
 fill('salTeacher',teachers.map(t=>t.name),'اختار المعلم');fill('ttTeacher',teachers.map(t=>t.name),'اختار المعلم');
-fill('aName',(el('aType').value=='معلم'?teachers:students).map(x=>x.name),'اختار الاسم');
 let paid=payments.reduce((a,p)=>a+p.paid,0),remain=payments.reduce((a,p)=>a+payTotal(p)-p.paid,0),
 salPaid=salaries.filter(s=>s.status=='اتدفع').reduce((a,s)=>a+salNet(s),0),
 salRemain=salaries.filter(s=>s.status!='اتدفع').reduce((a,s)=>a+salNet(s),0);
@@ -284,11 +313,17 @@ el('cS').textContent=students.length;el('cT').textContent=teachers.length;
 el('cM').textContent=paid.toLocaleString();el('cSal').textContent=salPaid.toLocaleString();
 el('paidTotal').textContent=paid.toLocaleString();el('remainTotal').textContent=remain.toLocaleString();
 el('salaryPaid').textContent=salPaid.toLocaleString();el('salaryRemain').textContent=salRemain.toLocaleString();
-el('presentCount').textContent=attendance.filter(a=>a.status=='حاضر').length;
-el('absentCount').textContent=attendance.filter(a=>a.status=='غائب').length;
+let aDate=v('aDate'),todayAtt=attendance.filter(a=>a.date==aDate&&(a.cls==aFilter||matchFilter(students.find(s=>s.name==a.name)||{},aFilter)));
+el('presentCount').textContent=todayAtt.filter(a=>a.status=='حاضر').length;
+el('absentCount').textContent=todayAtt.filter(a=>a.status=='غائب').length;
+let aList=students.filter(s=>matchFilter(s,aFilter));
+el('aSheet').innerHTML=aList.map((s,i)=>{let old=attendance.find(a=>a.name==s.name&&a.date==aDate),st=old?old.status:'حاضر';
+return`<div class="person"><b>${i+1}. ${s.name}</b><select class="attSel" id="att${i}">${['حاضر','غائب','إذن','متأخر'].map(x=>`<option ${x==st?'selected':''}>${x}</option>`).join('')}</select></div>`}).join('')
+||'<div class="empty">ما في طالبات مسجلات في '+aFilter+' لسه</div>';
+el('attendanceList').innerHTML=todayAtt.filter(a=>a.status!='حاضر').map(a=>card(`<b>${a.name}</b><br><small>${a.cls||''}، 📅 ${a.date}<br><span class="red">${a.status}</span></small>`,`<button class="del" onclick="del('a',${a.id})">حذف</button>`)).join('')
+||'<div class="box empty">ما في غياب مسجل اليوم في '+aFilter+'</div>';
 let q=v('search');el('studentsList').innerHTML=students.filter(s=>s.name.includes(q)||(s.guardian||'').includes(q)).map(s=>card(`<b>${s.name}</b><br><small>${s.cls}${s.cls=='تالت ثانوي'?'، '+s.track:''}${s.birth?'<br>🎂 '+s.birth:''}${s.guardian?'<br>ولي الأمر: '+s.guardian+' ('+(s.relation||'')+')':''}<br>📞 ${s.phone}${s.address?'<br>📍 '+s.address:''}${s.prev?'<br>المدرسة السابقة: '+s.prev:''}</small>`,btns('s',s.id,'editStudent',`<button class="print" onclick="certificate(${s.id})">🏆 شهادة</button>`))).join('')||'<div class="box empty">ما في طالبات لسه</div>';
 q=v('tSearch');el('teachersList').innerHTML=teachers.filter(t=>t.name.includes(q)||t.subject.includes(q)).map(t=>card(`<b>${t.name}</b><br><small>📚 ${t.subject}، ${t.cls}${t.qual?'<br>🎓 '+t.qual:''}${t.type?'، '+t.type:''}${t.hire?'<br>التعيين: '+t.hire:''}<br>📞 ${t.phone}${t.address?'<br>📍 '+t.address:''}</small>`,btns('t',t.id,'editTeacher'))).join('')||'<div class="box empty">ما في معلمين لسه</div>';
-q=v('aSearch');el('attendanceList').innerHTML=attendance.filter(a=>a.name.includes(q)||a.date.includes(q)).map(a=>card(`<b>${a.name}</b><br><small>${a.type}، 📅 ${a.date}<br><span class="${a.status=='حاضر'?'green':'red'}">${a.status}</span></small>`,btns('a',a.id,'editAttendance'))).join('')||'<div class="box empty">ما في حضور مسجل لسه</div>';
 q=v('ttSearch');el('timetableList').innerHTML=timetable.filter(t=>t.cls.includes(q)||t.day.includes(q)||t.subject.includes(q)).map(t=>card(`<b>${t.subject}</b><br><small>${t.cls}، ${t.day}، الحصة ${t.period}<br>👩‍🏫 ${t.teacher}</small>`,btns('tt',t.id,'editTimetable'))).join('')||'<div class="box empty">ما في حصص مسجلة لسه</div>';
 q=v('pSearch');el('paymentsList').innerHTML=payments.filter(p=>p.student.includes(q)).map(p=>card(`<b>${p.student}</b><br><small>التسجيل: ${(p.reg||0).toLocaleString()}<br>الدراسية: ${(p.fees!==undefined?p.fees:(p.total||0)).toLocaleString()}<br>الإجمالي: <b>${payTotal(p).toLocaleString()}</b><br><span class="green">المدفوع: ${p.paid.toLocaleString()}</span><br><span class="red">المتبقي: ${(payTotal(p)-p.paid).toLocaleString()}</span></small>`,btns('p',p.id,'editPayment',`<button class="print" onclick="receipt(${p.id})">🧾 إيصال</button>`))).join('')||'<div class="box empty">ما في رسوم مسجلة لسه</div>';
 q=v('salSearch');el('salariesList').innerHTML=salaries.filter(s=>s.teacher.includes(q)||s.month.includes(q)).map(s=>card(`<b>${s.teacher}</b><br><small>راتب ${s.month}<br>الأساسي: ${(s.basic!==undefined?s.basic:(s.amount||0)).toLocaleString()}، البدلات: ${(s.allow||0).toLocaleString()}، الخصومات: ${(s.deduct||0).toLocaleString()}<br>الصافي: <b>${salNet(s).toLocaleString()} جنيه</b><br><span class="${s.status=='اتدفع'?'green':'red'}">${s.status}</span>${s.method?'، '+s.method:''}${s.date?'، '+s.date:''}${s.accNo?'<br>🏦 الحساب: '+s.accName+'، '+s.accNo+'، '+s.bank:''}</small>`,btns('sal',s.id,'editSalary',`<button class="print" onclick="salaryReceipt(${s.id})">🧾 إيصال</button>`))).join('')||'<div class="box empty">ما في رواتب مسجلة لسه</div>';
@@ -297,7 +332,7 @@ q=v('rSearch');el('resultsList').innerHTML=results.filter(r=>inFilter(students.f
 .map(r=>{let m=marksOf(r),c=calc(r),st=students.find(s=>s.name==r.student);return card(`<b>${r.student}</b><br><small>${st?st.cls+(st.cls=='تالت ثانوي'?'، '+st.track:'')+'<br>':''}${r.term?r.term+'، ':''}${r.year?r.year+'<br>':''}${Object.keys(m).map(k=>k+': <b>'+m[k]+'</b>').join('<br>')}<br>المجموع: <b>${c.total}/${c.max}</b>، النسبة: <b>${c.percent}%</b>، ${grade(c.percent)}</small>`,btns('r',r.id,'editResult'))}).join('')||'<div class="box empty">ما في نتائج للصف ده لسه</div>';
 let bc=c=>students.filter(s=>s.cls==c).length,bt=c=>students.filter(s=>s.track==c).length,
 avg=results.length?Math.round(results.reduce((a,r)=>a+calc(r).percent,0)/results.length):0;
-el('reportBox').innerHTML=`<h3>🏫 ${settings.name}</h3>📍 ${settings.place}<hr><br>👩‍🎓 الطالبات: <b>${students.length}</b><br>أول: ${bc('أول ثانوي')}، تاني: ${bc('تاني ثانوي')}، تالت: ${bc('تالت ثانوي')}<br>علمي: ${bt('علمي')}، أدبي: ${bt('أدبي')}، حاسوب: ${bt('حاسوب')}<br><br>👩‍🏫 المعلمين: <b>${teachers.length}</b><br>✅ حضور: <b>${attendance.filter(a=>a.status=='حاضر').length}</b>، غياب: <b>${attendance.filter(a=>a.status=='غائب').length}</b><br>🗓️ الحصص: <b>${timetable.length}</b><br><br>💰 رسوم مدفوعة: <b>${paid.toLocaleString()} جنيه</b><br>⏳ متبقية: <b>${remain.toLocaleString()} جنيه</b><br><br>💵 رواتب اتدفعت: <b>${salPaid.toLocaleString()} جنيه</b><br>⏳ ما اتدفعت: <b>${salRemain.toLocaleString()} جنيه</b><br><br>📊 النتائج: <b>${results.length}</b>، متوسط النسبة: <b>${avg}%</b>`;
+el('reportBox').innerHTML=`<h3>🏫 ${settings.name}</h3>📍 ${settings.place}<hr><br>👩‍🎓 الطالبات: <b>${students.length}</b><br>أول: ${bc('أول ثانوي')}، تاني: ${bc('تاني ثانوي')}، تالت: ${bc('تالت ثانوي')}<br>علمي أحياء: ${bt('علمي أحياء')}، علمي هندسية: ${bt('علمي هندسية')}، أدبي: ${bt('أدبي')}<br><br>👩‍🏫 المعلمين: <b>${teachers.length}</b><br>✅ حضور: <b>${attendance.filter(a=>a.status=='حاضر').length}</b>، غياب: <b>${attendance.filter(a=>a.status=='غائب').length}</b><br>🗓️ الحصص: <b>${timetable.length}</b><br><br>💰 رسوم مدفوعة: <b>${paid.toLocaleString()} جنيه</b><br>⏳ متبقية: <b>${remain.toLocaleString()} جنيه</b><br><br>💵 رواتب اتدفعت: <b>${salPaid.toLocaleString()} جنيه</b><br>⏳ ما اتدفعت: <b>${salRemain.toLocaleString()} جنيه</b><br><br>📊 النتائج: <b>${results.length}</b>، متوسط النسبة: <b>${avg}%</b>`;
 }
-renderAll();
+renderAll();renderSubjects();
 </script></body></html>
