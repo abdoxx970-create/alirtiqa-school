@@ -48,14 +48,15 @@ main{padding:16px;max-width:900px;margin:auto;display:grid;gap:16px}
 
 <section id="studentsView" class="hidden"><header><h2>👩‍🎓 الطالبات</h2></header><main>
 <form class="box" onsubmit="addStudent(event)"><h3 id="sTitle">➕ تسجيل طالبة جديدة</h3>
-<input id="sName" placeholder="اسم الطالبة الكامل" required>
+<input id="sName" placeholder="اسم الطالبة ثلاثي أو رباعي" required>
 <select id="sClass" required onchange="toggleTrack()"><option value="">الصف</option><option>أول ثانوي</option><option>تاني ثانوي</option><option>تالت ثانوي</option></select>
 <select id="sTrack" class="hidden"><option value="">المساق</option><option>علمي</option><option>أدبي</option><option>حاسوب</option></select>
 <label>تاريخ الميلاد</label><input id="sBirth" type="date" required>
 <input id="sGuardian" placeholder="اسم ولي الأمر" required>
 <select id="sRelation" required><option value="">صلة ولي الأمر</option><option>الأب</option><option>الأم</option><option>الأخ</option><option>الأخت</option><option>العم</option><option>الخال</option><option>أخرى</option></select>
 <input id="sPhone" placeholder="رقم ولي الأمر" required><input id="sAddress" placeholder="العنوان" required>
-<input id="sPrev" placeholder="المدرسة السابقة" required><button class="btn" id="sBtn">تسجيل الطالبة</button></form>
+<input id="sPrev" class="hidden" placeholder="المدرسة السابقة">
+<button class="btn" id="sBtn">تسجيل الطالبة</button></form>
 <input id="search" placeholder="🔍 ابحث بالطالبة أو ولي الأمر" oninput="renderAll()"><div id="studentsList" class="list"></div>
 <button class="btn back" onclick="backHome()">⬅️ رجوع</button></main></section>
 
@@ -178,16 +179,19 @@ el('loginView').classList.add('hidden');el('dashView').classList.remove('hidden'
 function logout(){document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));el('loginView').classList.remove('hidden')}
 function showView(x){el('dashView').classList.add('hidden');el(x).classList.remove('hidden');renderAll()}
 function backHome(){document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));el('dashView').classList.remove('hidden');renderAll()}
-function toggleTrack(){let t=el('sClass').value=='تالت ثانوي';el('sTrack').classList.toggle('hidden',!t);if(!t)el('sTrack').value=''}
+function toggleTrack(){let cls=el('sClass').value,t=cls=='تالت ثانوي',first=cls=='أول ثانوي';
+el('sTrack').classList.toggle('hidden',!t);if(!t)el('sTrack').value='';
+el('sPrev').classList.toggle('hidden',!first);el('sPrev').required=first;if(!first)el('sPrev').value=''}
 function toggleAccount(){let m=v('salMethod'),show=(m=='تحويل بنكي'||m=='بنكك');el('salAccount').classList.toggle('hidden',!show);
 ['salAccName','salAccNo','salBank'].forEach(id=>el(id).required=show);if(!show)['salAccName','salAccNo','salBank'].forEach(id=>el(id).value='')}
 function finish(e,m){save();e.target.reset();renderAll();alert(m)}
 function put(list,d,key,e,m){if(E[key]){Object.assign(list.find(x=>x.id==E[key]),d);E[key]=null}else list.unshift({id:Date.now(),...d});finish(e,m)}
 function addStudent(e){e.preventDefault();let cls=v('sClass'),track=v('sTrack'),name=v('sName');
+if(name.split(/\s+/).filter(Boolean).length<3)return alert('لازم اسم الطالبة يكون ثلاثي أو رباعي');
 if(cls=='تالت ثانوي'&&!track)return alert('طالبة تالتة لازم تختار ليها مساق');
 if(students.some(s=>s.name==name&&s.id!=E.s))return alert('الطالبة دي مسجلة قبل كده');
-put(students,{name,cls,track:cls=='تالت ثانوي'?track:'عام',birth:v('sBirth'),guardian:v('sGuardian'),relation:v('sRelation'),phone:v('sPhone'),address:v('sAddress'),prev:v('sPrev')},'s',e,'تم تسجيل الطالبة ✅');toggleTrack();el('sBtn').textContent='تسجيل الطالبة';el('sTitle').textContent='➕ تسجيل طالبة جديدة'}
-function editStudent(id){let s=students.find(x=>x.id==id);E.s=id;el('sName').value=s.name;el('sBirth').value=s.birth||'';el('sGuardian').value=s.guardian||'';el('sRelation').value=s.relation||'';el('sPhone').value=s.phone;el('sAddress').value=s.address||'';el('sPrev').value=s.prev||'';el('sClass').value=s.cls;toggleTrack();el('sTrack').value=s.track=='عام'?'':s.track;el('sBtn').textContent='💾 حفظ التعديل';el('sTitle').textContent='✏️ تعديل ملف الطالبة';scrollTo(0,0)}
+put(students,{name,cls,track:cls=='تالت ثانوي'?track:'عام',birth:v('sBirth'),guardian:v('sGuardian'),relation:v('sRelation'),phone:v('sPhone'),address:v('sAddress'),prev:cls=='أول ثانوي'?v('sPrev'):''},'s',e,'تم تسجيل الطالبة ✅');toggleTrack();el('sBtn').textContent='تسجيل الطالبة';el('sTitle').textContent='➕ تسجيل طالبة جديدة'}
+function editStudent(id){let s=students.find(x=>x.id==id);E.s=id;el('sName').value=s.name;el('sBirth').value=s.birth||'';el('sGuardian').value=s.guardian||'';el('sRelation').value=s.relation||'';el('sPhone').value=s.phone;el('sAddress').value=s.address||'';el('sClass').value=s.cls;toggleTrack();el('sTrack').value=s.track=='عام'?'':s.track;el('sPrev').value=s.prev||'';el('sBtn').textContent='💾 حفظ التعديل';el('sTitle').textContent='✏️ تعديل ملف الطالبة';scrollTo(0,0)}
 function addTeacher(e){e.preventDefault();if(teachers.some(t=>t.name==v('tName')&&t.id!=E.t))return alert('المعلم ده مسجل قبل كده');
 put(teachers,{name:v('tName'),subject:v('tSubject'),cls:v('tClass'),qual:v('tQual'),type:v('tType'),hire:v('tHire'),phone:v('tPhone'),address:v('tAddress')},'t',e,'تم تسجيل المعلم ✅');el('tBtn').textContent='تسجيل المعلم';el('tTitle').textContent='➕ تسجيل معلم'}
 function editTeacher(id){let t=teachers.find(x=>x.id==id);E.t=id;el('tName').value=t.name;el('tSubject').value=t.subject;el('tClass').value=t.cls;el('tQual').value=t.qual||'';el('tType').value=t.type||'';el('tHire').value=t.hire||'';el('tPhone').value=t.phone;el('tAddress').value=t.address||'';el('tBtn').textContent='💾 حفظ التعديل';el('tTitle').textContent='✏️ تعديل ملف المعلم';scrollTo(0,0)}
